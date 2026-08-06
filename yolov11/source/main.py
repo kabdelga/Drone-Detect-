@@ -1,38 +1,46 @@
-import sahi as si
+import copy 
+
+def mywrap(func):
+    def wrapper(*arg, **kwargs):
+        ret=func(*arg, **kwargs)
+        print("sddddddddddddddddddd")
+        print("firs return",ret)
+
+        print("sddddddddddddddddddd")
+        return ret
+    return wrapper
 
 
-from sahi.utils.file import download_from_url
 
-# Download test images
-download_from_url(
-    "https://raw.githubusercontent.com/obss/sahi/main/demo/demo_data/small-vehicles1.jpeg",
-    "demo_data/small-vehicles1.jpeg",
-)
-download_from_url(
-    "https://raw.githubusercontent.com/obss/sahi/main/demo/demo_data/terrain2.png",
-    "demo_data/terrain2.png",
-)
+def Copy():
+    original =[["dsasd",2,400],["swwww"]]
+    c={"sad":12,"happy":"khaled"}
+    s=original
+    print(type(original))
+    print(type(c))
+    print(c["sad"])
+    c["sad"]="khaled"
+    for i in c[0]:
+        print(i)
+    print(c["sad"])
+    shallow=copy.copy(original)
+    deep=copy.deepcopy(original)
+    original[0][0]=24
+    print(shallow)
+    print(deep)
+    print(s)
 
 
-class AI_apis_yolo:
-    def __init__(self, name, age):
-        print("instructorr")
-        print(name)
-        print(age)
+@mywrap
+def reverssinput(rv:str):
+    return str(rv[::-1])
 
-    
-
-    def catch(self):
-        print ("its cat ")
-        si
 
 
 
 def main():
-    print ("iam in main ")
-    ahmed=AI_apis_yolo("cat",15)
-    ahmed.catch()
+    myin:str=str(input("enter the name \n"))
+    print(reverssinput(myin))
+    pass
 
-if __name__=="__main__":
-    main()
-    
+main()
